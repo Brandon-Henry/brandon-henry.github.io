@@ -5,7 +5,7 @@
 		"directory": "."
 	},
 	"route": {
-		"pattern": "shop.example.com",
+		"pattern": "brandonhenry.me",
 		"custom_domain": true
 	},
   	"observability": {
