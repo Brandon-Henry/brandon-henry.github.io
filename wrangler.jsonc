@@ -9,7 +9,7 @@
 			"pattern": "shop.example.com",
 			"custom_domain": true
 		},
-  "observability": {
+  	"observability": {
     "logs": {
       "enabled": true,
       "invocation_logs": true,
