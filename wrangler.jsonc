@@ -8,6 +8,7 @@
 		"pattern": "brandonhenry.me",
 		"custom_domain": true
 	},
+	"previews": {},
   	"observability": {
     	"logs": {
       		"enabled": true,
