@@ -1,8 +1,19 @@
 {
-	"name": "brandon-henry-website",
-	// Set this to today's date
+	"name": "brandon-henry-github-io",
 	"compatibility_date": "2026-12-02",
 	"assets": {
 		"directory": "."
+	},
+	"route": {
+		"pattern": "brandonhenry.me",
+		"custom_domain": true
+	},
+	"previews": {},
+  	"observability": {
+    	"logs": {
+      		"enabled": true,
+      		"invocation_logs": true,
+      		"persist": true
+    	}
 	}
 }
