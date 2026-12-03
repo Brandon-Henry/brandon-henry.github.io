@@ -1,43 +1,86 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brandon Henry — Software Engineer</title>
+  <meta
+    name="description"
+    content="Brandon Henry is a software engineer focused on reliable backend systems, distributed services, developer tooling, and self-hosted cloud infrastructure."
+  />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brandonhenry.me/" />
+  <meta property="og:title" content="Brandon Henry — Software Engineer" />
+  <meta
+    property="og:description"
+    content="Building reliable backend systems, developer tooling, and self-hosted cloud infrastructure."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Brandon Henry — Software Engineer" />
+  <meta
+    name="twitter:description"
+    content="Building reliable backend systems, developer tooling, and self-hosted cloud infrastructure."
+  />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
       --bg: #0b0f19;
       --surface: #111827;
-      --surface-hover: #161f33;
+      --surface-elevated: #141c2f;
+      --surface-hover: #182238;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(99, 102, 241, 0.45);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-hover: rgba(129, 140, 248, 0.45);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.16);
+      --text-muted: #cbd5e1;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-text: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-glow: rgba(99, 102, 241, 0.18);
       --emerald: #10b981;
+      --emerald-text: #6ee7b7;
+      --header-offset: 5.25rem;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      color-scheme: dark;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-glow), transparent);
+      background-image:
+        radial-gradient(ellipse 75% 420px at 50% -80px, var(--accent-glow), transparent 72%),
+        radial-gradient(ellipse 40% 300px at 85% 40px, rgba(16, 185, 129, 0.06), transparent 70%);
+      background-repeat: no-repeat;
+      background-size: 100% 640px;
       color: var(--text-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    code, .mono {
-      font-family: 'JetBrains Mono', monospace;
+    code,
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     a {
@@ -45,49 +88,114 @@
       text-decoration: none;
     }
 
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :is(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+      border-radius: 0.375rem;
+    }
+
+    /* Skip Link */
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 100;
+      padding: 0.6rem 1rem;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform 0.15s ease;
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
     /* Sticky Glass Header */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      background: rgba(11, 15, 25, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 15, 25, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.95rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
 
     .brand {
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.975rem;
       letter-spacing: -0.02em;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
+      white-space: nowrap;
+      transition: opacity 0.15s ease;
     }
 
-    .brand span {
-      color: var(--accent);
+    .brand:hover {
+      opacity: 0.9;
+    }
+
+    .brand-prompt {
+      color: var(--accent-text);
     }
 
     nav {
       display: flex;
-      gap: 1.75rem;
-      font-size: 0.9rem;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.885rem;
       color: var(--text-secondary);
+    }
+
+    nav a {
+      position: relative;
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.45rem;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
     nav a:hover {
       color: var(--text-primary);
-      transition: color 0.15s ease;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    nav a.active {
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    nav a.active::after {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.15rem;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent-text);
     }
 
     /* Main Container */
@@ -97,26 +205,39 @@
       padding: 0 1.5rem;
     }
 
+    section {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border);
+      scroll-margin-top: var(--header-offset);
+    }
+
     /* Hero Section */
     .hero {
-      padding: 5.5rem 0 4.5rem;
+      border-top: none;
+      padding: 4.75rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .hero-content {
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
-      max-width: 720px;
+      gap: 1.35rem;
     }
 
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       width: fit-content;
-      padding: 0.35rem 0.85rem;
+      padding: 0.38rem 0.85rem;
       border-radius: 9999px;
       background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: #6ee7b7;
-      font-size: 0.8rem;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--emerald-text);
+      font-size: 0.78rem;
     }
 
     .status-dot {
@@ -125,125 +246,275 @@
       border-radius: 50%;
       background: var(--emerald);
       box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
     }
 
     h1 {
-      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-size: clamp(2.15rem, 4.4vw, 3.35rem);
       font-weight: 700;
-      line-height: 1.12;
+      line-height: 1.1;
       letter-spacing: -0.035em;
     }
 
-    .hero p {
-      font-size: 1.125rem;
+    .hero-lead {
+      font-size: 1.08rem;
       color: var(--text-secondary);
-      max-width: 600px;
+      max-width: 56ch;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem;
-      margin-top: 0.5rem;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
     }
 
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.7rem 1.25rem;
-      border-radius: 0.5rem;
-      font-size: 0.925rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0.55rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      transition: all 0.2s ease;
+      line-height: 1.2;
+      transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        color 0.18s ease;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+      color: #ffffff;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35);
     }
 
     .btn-primary:hover {
-      background: #4f46e5;
+      background: var(--accent-hover);
       transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
     }
 
     .btn-secondary {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
     }
 
     .btn-secondary:hover {
       background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.2);
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+
+    /* Hero Terminal Panel */
+    .hero-panel {
+      background: linear-gradient(180deg, rgba(20, 28, 47, 0.92), rgba(17, 24, 39, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 0.9rem;
+      overflow: hidden;
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.72);
+    }
+
+    .panel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 1rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .panel-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.32);
+    }
+
+    .panel-dots span:first-child {
+      background: rgba(248, 113, 113, 0.65);
+    }
+
+    .panel-dots span:nth-child(2) {
+      background: rgba(251, 191, 36, 0.65);
+    }
+
+    .panel-dots span:nth-child(3) {
+      background: rgba(52, 211, 153, 0.65);
+    }
+
+    .panel-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      font-size: 0.82rem;
+    }
+
+    .panel-cmd {
+      color: var(--text-muted);
+    }
+
+    .panel-cmd span {
+      color: var(--accent-text);
+    }
+
+    .panel-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+
+    .panel-list li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+
+    .panel-key {
+      color: var(--accent-text);
+      font-size: 0.76rem;
+    }
+
+    .panel-val {
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .panel-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-status {
+      color: var(--emerald-text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     /* Section Headers */
-    section {
-      padding: 4rem 0;
-      border-top: 1px solid var(--border);
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.15rem;
     }
 
     .section-label {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
+      color: var(--accent-text);
+      margin-bottom: 0.45rem;
     }
 
     h2 {
-      font-size: 1.75rem;
+      font-size: clamp(1.55rem, 3vw, 1.9rem);
       font-weight: 700;
       letter-spacing: -0.025em;
-      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 48ch;
     }
 
     /* Project Grid */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.5rem;
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0.85rem;
+      border-radius: 0.9rem;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
     }
 
-    .card:hover {
+    .card:hover,
+    .card:focus-within {
       transform: translateY(-4px);
       border-color: var(--border-hover);
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+      background: var(--surface-elevated);
+      box-shadow: 0 16px 34px -12px rgba(0, 0, 0, 0.65);
     }
 
     .card-thumb {
       aspect-ratio: 16 / 9;
-      background: #0f172a;
+      background: #0d1323;
       border-bottom: 1px solid var(--border);
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .card-thumb img {
+    .card-thumb svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      display: block;
       transition: transform 0.35s ease;
     }
 
-    .card:hover .card-thumb img {
+    .card:hover .card-thumb svg {
       transform: scale(1.03);
     }
 
     .card-body {
-      padding: 1.5rem;
+      padding: 1.4rem;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -254,27 +525,60 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 0.75rem;
     }
 
     .card h3 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 600;
       letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    /* Stretched primary card link so the entire card is interactive */
+    .card-title-link {
+      color: var(--text-primary);
+      transition: color 0.15s ease;
+    }
+
+    .card-title-link::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .card:hover .card-title-link {
+      color: #ffffff;
     }
 
     .card-links {
-      display: flex;
-      gap: 0.75rem;
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.76rem;
+    }
+
+    .card-links a {
+      padding: 0.22rem 0.5rem;
+      border-radius: 0.375rem;
       color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .card-links a:hover {
       color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--border-strong);
     }
 
     .card p {
-      font-size: 0.925rem;
+      font-size: 0.91rem;
       color: var(--text-secondary);
       flex: 1;
     }
@@ -283,43 +587,142 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-top: 0.5rem;
+      margin-top: 0.35rem;
     }
 
     .tag {
-      font-size: 0.75rem;
-      padding: 0.2rem 0.6rem;
+      font-size: 0.74rem;
+      padding: 0.22rem 0.58rem;
       border-radius: 0.375rem;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      color: #cbd5e1;
+      color: var(--text-muted);
     }
 
-    /* Skills Strip */
+    /* Technical Stack */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.25rem;
     }
 
     .skill-group {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 0.75rem;
-      padding: 1.25rem;
+      border-radius: 0.85rem;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-group:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+    }
+
+    .skill-group-head {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .skill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .skill-icon svg {
+      width: 18px;
+      height: 18px;
     }
 
     .skill-group h3 {
-      font-size: 0.9rem;
+      font-size: 0.96rem;
+      font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 0.75rem;
+    }
+
+    .skill-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .skill-pill {
+      font-size: 0.76rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .skill-pill-core {
+      background: var(--accent-soft);
+      border-color: rgba(129, 140, 248, 0.34);
+      color: #e0e7ff;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(17, 24, 39, 0.92) 55%);
+      border: 1px solid var(--border-strong);
+      border-radius: 1rem;
+      padding: 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .contact-copy {
+      max-width: 52ch;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .contact-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: var(--emerald-text);
+      min-height: 1.25em;
     }
 
     /* Footer */
     footer {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+      padding: 2rem 1.5rem 3.5rem;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -327,30 +730,147 @@
       align-items: center;
       gap: 1rem;
       color: var(--text-secondary);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
     }
 
     .social-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 1.25rem;
+    }
+
+    .social-links a {
+      transition: color 0.15s ease;
     }
 
     .social-links a:hover {
       color: var(--text-primary);
     }
 
+    /* Tablet Breakpoint: Prevent orphan cards in 3-item grids */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+        padding: 3.75rem 0 3.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .projects-grid .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        flex-direction: row;
+      }
+
+      .projects-grid .card:last-child:nth-child(odd) .card-thumb {
+        flex: 0 0 44%;
+        aspect-ratio: auto;
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .skills-grid .skill-group:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    /* Mobile Breakpoint */
     @media (max-width: 640px) {
-      .hero { padding: 3.5rem 0 3rem; }
-      nav { gap: 1.1rem; font-size: 0.85rem; }
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .hero {
+        padding: 3rem 0 3rem;
+      }
+
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-grid .card:last-child:nth-child(odd) {
+        grid-column: auto;
+        flex-direction: column;
+      }
+
+      .projects-grid .card:last-child:nth-child(odd) .card-thumb {
+        flex: none;
+        aspect-ratio: 16 / 9;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .skills-grid .skill-group:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+
+      .contact-card {
+        padding: 1.5rem;
+      }
+
+      .nav-container {
+        padding: 0.85rem 1rem;
+      }
+
+      nav {
+        gap: 0.15rem;
+        font-size: 0.84rem;
+      }
+
+      nav a {
+        padding: 0.35rem 0.55rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-size: 0.9rem;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
 
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <header>
     <div class="nav-container">
-      <a href="#" class="brand mono"><span>>_</span> brandonhenry.me</a>
-      <nav>
+      <a href="#top" class="brand mono" aria-label="Brandon Henry home">
+        <span class="brand-prompt" aria-hidden="true">&gt;_</span>
+        <span>brandonhenry.me</span>
+      </a>
+      <nav aria-label="Primary navigation">
         <a href="#projects">Projects</a>
         <a href="#skills">Stack</a>
         <a href="#contact">Contact</a>
@@ -358,89 +878,151 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
-    <section class="hero" style="border-top: none;">
-      <div class="status-badge mono">
-        <span class="status-dot"></span>
-        Available for software engineering roles
+    <section id="top" class="hero">
+      <div class="hero-content">
+        <div class="status-badge mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          Available for software engineering roles
+        </div>
+        <h1>Building reliable backend systems &amp; clean web applications.</h1>
+        <p class="hero-lead">
+          I'm Brandon Henry, a software engineer focused on distributed services, developer tooling, and self-hosted cloud infrastructure.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            View Featured Work
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="https://github.com/Brandon-Henry" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Get in Touch
+          </a>
+        </div>
       </div>
-      <h1>Building reliable backend systems & clean web applications.</h1>
-      <p>
-        I'm Brandon Henry, a software engineer focused on distributed services, developer tooling, and self-hosted cloud infrastructure.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View Featured Work</a>
-        <a href="https://github.com/brandon-henry" target="_blank" rel="noreferrer" class="btn btn-secondary">GitHub Profile</a>
-        <a href="mailto:contact@brandonhenry.me" class="btn btn-secondary">Get in Touch</a>
-      </div>
+
+      <!-- Complementary Hero System Card -->
+      <aside class="hero-panel" aria-label="Engineering focus summary">
+        <div class="panel-bar mono">
+          <div class="panel-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>profile.json</span>
+        </div>
+        <div class="panel-body mono">
+          <div class="panel-cmd"><span>$</span> whoami --details</div>
+          <ul class="panel-list">
+            <li>
+              <span class="panel-key">focus</span>
+              <span class="panel-val">Backend Systems &amp; Edge Infrastructure</span>
+            </li>
+            <li>
+              <span class="panel-key">core</span>
+              <span class="panel-val">Python, TypeScript, Go, SQL</span>
+            </li>
+            <li>
+              <span class="panel-key">runtime</span>
+              <span class="panel-val">Docker, Linux, Cloudflare Workers</span>
+            </li>
+            <li>
+              <span class="panel-key">degree</span>
+              <span class="panel-val">B.S. Computer Science, UMBC</span>
+            </li>
+          </ul>
+          <div class="panel-footer">
+            <span>brandonhenry.me</span>
+            <span class="panel-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              online
+            </span>
+          </div>
+        </div>
+      </aside>
     </section>
 
     <!-- Projects -->
     <section id="projects">
-      <div class="section-label mono">01 / Selected Work</div>
-      <h2>Featured Projects</h2>
+      <div class="section-head">
+        <div>
+          <div class="section-label mono">01 / Selected Work</div>
+          <h2>Featured Projects</h2>
+        </div>
+        <p class="section-sub">
+          Infrastructure, web platforms, and open-source engineering work focused on reliability and clean architecture.
+        </p>
+      </div>
 
       <div class="projects-grid">
         <!-- Project 1 -->
         <article class="card">
-          <div class="card-thumb">
-            <img src="images/pic02.jpg" alt="Project One Preview" loading="lazy" />
+          <div class="card-thumb" aria-hidden="true">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#111827"/>
+                </linearGradient>
+                <pattern id="grid1" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="480" height="270" fill="url(#bg1)"/>
+              <rect width="480" height="270" fill="url(#grid1)"/>
+              <circle cx="240" cy="135" r="95" fill="rgba(99,102,241,0.1)"/>
+              <!-- Connection Lines -->
+              <path d="M118 135 H182 M298 135 H356 M356 135 V84 H374 M356 135 V186 H374" fill="none" stroke="#818cf8" stroke-width="2" stroke-dasharray="4 4"/>
+              <!-- Client Node -->
+              <rect x="34" y="108" width="84" height="54" rx="8" fill="#141c2f" stroke="rgba(255,255,255,0.18)"/>
+              <text x="76" y="132" text-anchor="middle" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="11">CLIENT</text>
+              <text x="76" y="149" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">HTTPS / TLS</text>
+              <!-- Cloudflare Tunnel Node -->
+              <rect x="182" y="96" width="116" height="78" rx="10" fill="#182238" stroke="#818cf8" stroke-width="1.5"/>
+              <circle cx="200" cy="114" r="4" fill="#10b981"/>
+              <text x="240" y="135" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">ZERO TRUST</text>
+              <text x="240" y="153" text-anchor="middle" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="9">CF Tunnel Edge</text>
+              <!-- Service Nodes -->
+              <rect x="374" y="60" width="76" height="46" rx="7" fill="#141c2f" stroke="rgba(16,185,129,0.5)"/>
+              <text x="412" y="81" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="10">DOCKER</text>
+              <text x="412" y="96" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Services</text>
+              <rect x="374" y="164" width="76" height="46" rx="7" fill="#141c2f" stroke="rgba(129,140,248,0.45)"/>
+              <text x="412" y="185" text-anchor="middle" fill="#e0e7ff" font-family="JetBrains Mono, monospace" font-size="10">BACKUP</text>
+              <text x="412" y="200" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8">Automated</text>
+            </svg>
           </div>
           <div class="card-body">
             <div class="card-header">
-              <h3>Project Title One</h3>
+              <h3>
+                <a
+                  href="https://github.com/Brandon-Henry"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-title-link"
+                >
+                  Self-Hosted Homelab &amp; Edge Mesh
+                </a>
+              </h3>
               <div class="card-links mono">
-                <a href="https://github.com/brandon-henry" target="_blank" rel="noreferrer" aria-label="GitHub Source">Code ↗</a>
-                <a href="#" target="_blank" rel="noreferrer" aria-label="Live Demo">Live ↗</a>
-              </div>
-            </div>
-            <p>
-              Brief 2-sentence summary explaining the problem solved, system architecture, and measurable performance or reliability outcome.
-            </p>
-            <div class="tags mono">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Node.js</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Docker</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="card">
-          <div class="card-thumb">
-            <img src="images/pic03.jpg" alt="Project Two Preview" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <div class="card-header">
-              <h3>Project Title Two</h3>
-              <div class="card-links mono">
-                <a href="https://github.com/brandon-henry" target="_blank" rel="noreferrer">Code ↗</a>
-                <a href="#" target="_blank" rel="noreferrer">Live ↗</a>
-              </div>
-            </div>
-            <p>
-              Highlight a specific technical challenge—such as sub-50ms edge caching, automated CI/CD pipelines, or real-time telemetry ingestion.
-            </p>
-            <div class="tags mono">
-              <span class="tag">Python</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">Cloudflare Workers</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="card">
-          <div class="card-thumb">
-            <img src="images/pic04.jpg" alt="Project Three Preview" loading="lazy" />
-          </div>
-          <div class="card-body">
-            <div class="card-header">
-              <h3>Self-Hosted Homelab & Edge Mesh</h3>
-              <div class="card-links mono">
-                <a href="https://github.com/brandon-henry" target="_blank" rel="noreferrer">Code ↗</a>
+                <a
+                  href="https://github.com/Brandon-Henry"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View Self-Hosted Homelab and Edge Mesh on GitHub"
+                >
+                  Code <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
             <p>
@@ -453,54 +1035,330 @@
             </div>
           </div>
         </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div class="card-thumb" aria-hidden="true">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0d1323"/>
+                  <stop offset="100%" stop-color="#131c31"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#bg2)"/>
+              <!-- Browser / Worker Frame -->
+              <rect x="44" y="34" width="392" height="202" rx="10" fill="#111827" stroke="rgba(255,255,255,0.14)"/>
+              <rect x="44" y="34" width="392" height="30" rx="10" fill="rgba(255,255,255,0.03)"/>
+              <line x1="44" y1="64" x2="436" y2="64" stroke="rgba(255,255,255,0.08)"/>
+              <circle cx="64" cy="49" r="4" fill="#f87171" fill-opacity="0.7"/>
+              <circle cx="78" cy="49" r="4" fill="#fbbf24" fill-opacity="0.7"/>
+              <circle cx="92" cy="49" r="4" fill="#34d399" fill-opacity="0.7"/>
+              <rect x="130" y="42" width="220" height="14" rx="7" fill="rgba(255,255,255,0.06)"/>
+              <text x="240" y="52" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">https://brandonhenry.me</text>
+              <!-- Content wireframe -->
+              <rect x="72" y="88" width="104" height="14" rx="7" fill="rgba(16,185,129,0.18)" stroke="rgba(16,185,129,0.4)"/>
+              <rect x="72" y="114" width="196" height="16" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+              <rect x="72" y="138" width="154" height="10" rx="4" fill="#94a3b8" fill-opacity="0.45"/>
+              <rect x="72" y="164" width="76" height="24" rx="5" fill="#4f46e5"/>
+              <rect x="156" y="164" width="70" height="24" rx="5" fill="#182238" stroke="rgba(255,255,255,0.16)"/>
+              <!-- Edge badge -->
+              <rect x="292" y="92" width="116" height="114" rx="8" fill="#141c2f" stroke="rgba(129,140,248,0.4)"/>
+              <text x="350" y="118" text-anchor="middle" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="10">EDGE STATIC</text>
+              <text x="350" y="144" text-anchor="middle" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600">&lt;20ms</text>
+              <text x="350" y="166" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9">Zero Dependencies</text>
+              <text x="350" y="186" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="9">Wrangler Workers</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h3>
+                <a
+                  href="https://github.com/Brandon-Henry/brandon-henry.github.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-title-link"
+                >
+                  Edge-Deployed Portfolio Platform
+                </a>
+              </h3>
+              <div class="card-links mono">
+                <a
+                  href="https://github.com/Brandon-Henry/brandon-henry.github.io"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View source code for Edge-Deployed Portfolio Platform on GitHub"
+                >
+                  Code <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href="https://brandonhenry.me"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open live Edge-Deployed Portfolio Platform"
+                >
+                  Live <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <p>
+              Zero-dependency static portfolio deployed globally on Cloudflare Workers with custom domain routing, observability logs, and accessible dark UI.
+            </p>
+            <div class="tags mono">
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">Cloudflare Workers</span>
+              <span class="tag">Wrangler</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 (Replace with a specific repository as new featured projects are published) -->
+        <article class="card">
+          <div class="card-thumb" aria-hidden="true">
+            <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#0b0f19"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="270" fill="url(#bg3)"/>
+              <rect x="44" y="38" width="392" height="194" rx="10" fill="#111827" stroke="rgba(255,255,255,0.12)"/>
+              <text x="68" y="74" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="11">$ gh repo list Brandon-Henry --limit 3</text>
+              <line x1="68" y1="88" x2="412" y2="88" stroke="rgba(255,255,255,0.08)"/>
+              <text x="68" y="116" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="11">●</text>
+              <text x="86" y="116" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">distributed-services</text>
+              <text x="330" y="116" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Go / Python</text>
+              <text x="68" y="148" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="11">●</text>
+              <text x="86" y="148" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">api-tooling-and-cli</text>
+              <text x="330" y="148" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">TypeScript</text>
+              <text x="68" y="180" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11">●</text>
+              <text x="86" y="180" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="11">infra-automation</text>
+              <text x="330" y="180" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">Docker / CI</text>
+              <rect x="68" y="200" width="94" height="14" rx="3" fill="rgba(129,140,248,0.16)"/>
+              <text x="76" y="210" fill="#cbd5e1" font-family="JetBrains Mono, monospace" font-size="9">public repos ↗</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div class="card-header">
+              <h3>
+                <a
+                  href="https://github.com/Brandon-Henry?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="card-title-link"
+                >
+                  Open Source &amp; Backend Repositories
+                </a>
+              </h3>
+              <div class="card-links mono">
+                <a
+                  href="https://github.com/Brandon-Henry?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Browse Brandon Henry public repositories on GitHub"
+                >
+                  Repos <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+            <p>
+              Explore additional API services, automation utilities, and developer tooling experiments published across my public GitHub repositories.
+            </p>
+            <div class="tags mono">
+              <span class="tag">Python</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- Technical Stack -->
     <section id="skills">
-      <div class="section-label mono">02 / Capabilities</div>
-      <h2>Technical Stack</h2>
+      <div class="section-head">
+        <div>
+          <div class="section-label mono">02 / Capabilities</div>
+          <h2>Technical Stack</h2>
+        </div>
+        <p class="section-sub">
+          Highlighted items mark day-to-day primary tools across backend services, web interfaces, and cloud operations.
+        </p>
+      </div>
+
       <div class="skills-grid">
         <div class="skill-group">
-          <h3>Languages</h3>
-          <div class="tags mono">
-            <span class="tag">Python</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">Go</span>
-            <span class="tag">SQL</span>
+          <div class="skill-group-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <h3>Languages</h3>
+          </div>
+          <p class="skill-desc">Strongly-typed services, scripting, and relational data modeling.</p>
+          <div class="skill-list mono">
+            <span class="skill-pill skill-pill-core">Python</span>
+            <span class="skill-pill skill-pill-core">TypeScript</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">Go</span>
+            <span class="skill-pill">SQL</span>
           </div>
         </div>
+
         <div class="skill-group">
-          <h3>Frameworks & Web</h3>
-          <div class="tags mono">
-            <span class="tag">React</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">FastAPI</span>
-            <span class="tag">HTML / CSS</span>
+          <div class="skill-group-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="9" y1="21" x2="9" y2="9"></line>
+              </svg>
+            </span>
+            <h3>Frameworks &amp; Web</h3>
+          </div>
+          <p class="skill-desc">High-throughput REST APIs and responsive, accessible frontends.</p>
+          <div class="skill-list mono">
+            <span class="skill-pill skill-pill-core">FastAPI</span>
+            <span class="skill-pill skill-pill-core">Node.js</span>
+            <span class="skill-pill">React</span>
+            <span class="skill-pill">HTML / CSS</span>
           </div>
         </div>
+
         <div class="skill-group">
-          <h3>Infrastructure & Cloud</h3>
-          <div class="tags mono">
-            <span class="tag">Docker</span>
-            <span class="tag">Cloudflare</span>
-            <span class="tag">Linux</span>
-            <span class="tag">GitHub Actions</span>
+          <div class="skill-group-head">
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </span>
+            <h3>Infrastructure &amp; Cloud</h3>
           </div>
+          <p class="skill-desc">Containerized deployments, zero-trust networking, and CI/CD pipelines.</p>
+          <div class="skill-list mono">
+            <span class="skill-pill skill-pill-core">Docker</span>
+            <span class="skill-pill skill-pill-core">Cloudflare</span>
+            <span class="skill-pill">Linux</span>
+            <span class="skill-pill">GitHub Actions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <div class="section-label mono">03 / Get in Touch</div>
+          <h2>Let's build something reliable.</h2>
+          <p>
+            Open to backend, full-stack, and infrastructure engineering opportunities. Reach out directly by email or connect on GitHub and LinkedIn.
+          </p>
+          <div id="copy-feedback" class="copy-feedback mono" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="contact-actions">
+          <a href="mailto:contact@brandonhenry.me" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Email Me
+          </a>
+          <button type="button" id="copy-email-btn" class="btn btn-secondary mono" data-email="contact@brandonhenry.me">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Email
+          </button>
+          <a
+            href="https://www.linkedin.com/in/brandon-henry-7568a7126/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer id="contact">
+  <footer>
     <div>© 2026 Brandon Henry</div>
     <div class="social-links mono">
-      <a href="https://github.com/brandon-henry" target="_blank" rel="noreferrer">GitHub</a>
-      <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href="mailto:contact@brandonhenry.me">Email</a>
+      <a href="https://github.com/Brandon-Henry" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/brandon-henry-7568a7126/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:contact@brandonhenry.me">contact@brandonhenry.me</a>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      // Active section indicator in sticky header
+      const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+      const sections = navLinks
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      function setActiveLink(id) {
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === '#' + id;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window && sections.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((entry) => entry.isIntersecting)
+              .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+            if (visible.length) {
+              setActiveLink(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.4, 0.7] }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      // Copy email button
+      const copyBtn = document.getElementById('copy-email-btn');
+      const feedback = document.getElementById('copy-feedback');
+      let clearTimer;
+
+      if (copyBtn && feedback) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.getAttribute('data-email');
+          try {
+            await navigator.clipboard.writeText(email);
+            feedback.textContent = 'Copied ' + email + ' to clipboard.';
+          } catch {
+            feedback.textContent = 'Email: ' + email;
+          }
+          clearTimeout(clearTimer);
+          clearTimer = setTimeout(() => {
+            feedback.textContent = '';
+          }, 3500);
+        });
+      }
+    })();
+  </script>
 
 </body>
 </html>
